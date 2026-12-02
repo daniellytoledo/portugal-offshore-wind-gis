@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portugal Offshore Wind | WebGIS & Logistics Feasibility</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Google Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Portugal Offshore Wind — Spatial & Logistics WebGIS</h1>
+        <p>Environmental Conflict Screening (Natura 2000) & Port Supply Chain Proximity Analysis</p>
+    </div>
+    <span class="badge">PostgreSQL / PostGIS • QGIS • Leaflet.js</span>
+</header>
+
+<div class="container">
+    <!-- KPIs -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Offshore Wind Projects</div>
+            <div class="kpi-value">10</div>
+            <div class="kpi-sub">Operational, Approved & Planned</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Total Potential Capacity</div>
+            <div class="kpi-value">6,426 MW</div>
+            <div class="kpi-sub">Led by Nortada (2,000 MW) & Creoula (1,440 MW)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Strategic Support Ports</div>
+            <div class="kpi-value">3 Hubs</div>
+            <div class="kpi-sub">Viana do Castelo, Leixões & Figueira da Foz</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Environmental Alerts</div>
+            <div class="kpi-value">2 Sites</div>
+            <div class="kpi-sub">1 Inside Natura 2000 • 1 Buffer &lt; 5 km</div>
+        </div>
+    </div>
+
+    <!-- Interactive Map -->
+    <div class="map-wrapper">
+        <div id="map"></div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h2>Spatial & Logistics Feasibility Matrix</h2>
+            <div>
+                <label for="portFilter">Filter by Nearest Port:</label>
+                <select id="portFilter">
+                    <option value="ALL">All Support Ports</option>
+                    <option value="Viana do Castelo">Viana do Castelo</option>
+                    <option value="Leixões">Leixões</option>
+                    <option value="Figueira da Foz">Figueira da Foz</option>
+                </select>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Wind Farm Project</th>
+                    <th>Status</th>
+                    <th>Capacity (MW)</th>
+                    <th>Nearest Support Port</th>
+                    <th>Distance (km / NM)</th>
+                    <th>Natura 2000 Distance</th>
+                    <th>Environmental Risk</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    Data Source: EMODnet Human Activities (EPSG:3763 Analysis -> WGS84 Web Visualization) • Built with PostGIS & Leaflet
+</footer>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Custom JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
