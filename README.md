@@ -1,9 +1,9 @@
 # 🌊 Portugal Offshore Wind Farms — Spatial & Port Logistics Feasibility (WebGIS)
 
-[![Live WebGIS Dashboard](https://shields.io)](https://github.io)
-![PostgreSQL](https://shields.io)
-![QGIS](https://shields.io)
-![Leaflet](https://shields.io)
+[![Live WebGIS Dashboard](https://img.shields.io/badge/Live-Dashboard-brightgreen?style=for-the-badge&logo=leaflet&logoColor=white)](https://seu-usuario.github.io/seu-repositorio)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![QGIS](https://img.shields.io/badge/QGIS-589632?style=for-the-badge&logo=qgis&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 
 > **End-to-end Geo-data & Supply Chain spatial analysis** evaluating offshore wind farm projects along the Portuguese coast, screening environmental conflicts with **Natura 2000** protected areas, and calculating **O&M (Operations & Maintenance) support port proximity**.
 
