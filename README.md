@@ -26,38 +26,38 @@ As offshore wind energy expands across the Iberian Atlantic coast, early-stage s
 ### Step 1: Marine Data Acquisition (EMODnet Human Activities)
 Public marine datasets covering the Portuguese Exclusive Economic Zone (EEZ) were sourced and downloaded from the **EMODnet Human Activities** portal in Shapefile format, including **Offshore Wind Farms** (points and polygons), **Main Commercial Ports** (goods traffic), and **Natura 2000 Protected Sites**.
 
-![EMODnet Data Acquisition](assets/EMODnet_Data.jpeg)
+![EMODnet Data Acquisition](/assets/EMODnet_Data.jpg)
 
 ---
 
 ### Step 2: QGIS Ingestion & CRS Standardization (`EPSG:3763`)
 Raw layers (originally in geographic coordinates `EPSG:4326`) were imported into **QGIS Desktop**, visually inspected against OpenStreetMap basemaps, and reprojected into Portugal's official projected metric system (**ETRS89 / Portugal TM06 — EPSG:3763**) to enable accurate metric spatial calculations before migrating to the spatial database.
 
-![QGIS Layer Ingestion and Reprojection](assets/QGIS_Importing_Layers.jpeg)
+![QGIS Layer Ingestion and Reprojection](/assets/QGIS_Importing_Layers.jpg)
 
 ---
 
 ### Step 3: Spatial Database Modeling & PostGIS Analysis
-Using **PostgreSQL 18 + PostGIS 3.7** (via pgAdmin 4), the standardized layers were loaded with spatial indexes. Custom SQL scripts ([`sql/portugal_offshore_wind_analysis.sql`](sql/portugal_offshore_wind_analysis.sql)) were executed to:
+Using **PostgreSQL 18 + PostGIS 3.7** (via pgAdmin 4), the standardized layers were loaded with spatial indexes. Custom SQL scripts ([`sql/portugal_offshore_wind_analysis.sql`](/sql/portugal_offshore_wind_analysis.sql)) were executed to:
 * Filter Portuguese offshore assets and clean port character encoding.
 * Calculate the nearest O&M support port using the `<->` spatial KNN operator and `ST_Distance`, generating route geometries via `ST_MakeLine`.
 * Classify environmental permitting risk against Natura 2000 boundaries (`Inside Protected Area`, `Buffer Zone < 5 km`, and `Clear > 5 km`).
 
-![PostgreSQL PostGIS Spatial Queries](assets/Creating_SQL_Tables.jpeg)
+![PostgreSQL PostGIS Spatial Queries](/assets/Creating_SQL_Tables.jpg)
 
 ---
 
 ### Step 4: Regional Symbology & Logistics Route Visualization
 The processed PostGIS tables (`pt_windfarm_logistics`, `pt_environmental_check`, and `pt_ports`) were connected back into **QGIS** to style risk categories, label maritime transit distances in kilometers, and inspect the northern-central offshore cluster stretching from **Viana do Castelo** down to **Figueira da Foz**.
 
-![QGIS Symbology from Viana do Castelo to Figueira da Foz](assets/Map_from_Viana_to_Figueira.jpeg)
+![QGIS Symbology from Viana do Castelo to Figueira da Foz](/assets/Map_from_Viana_to_Figueira.jpg)
 
 ---
 
 ### Step 5: Final Cartographic Layout & WebGIS Deployment
 Finally, a high-resolution cartographic map was composed in QGIS Print Layout, and the spatial layers were exported to `EPSG:4326` GeoJSON to power an interactive **Leaflet.js WebGIS dashboard** hosted on GitHub Pages.
 
-![Portugal Offshore Wind Final Map](assets/portugal_offshore_wind_gis.png)
+![Portugal Offshore Wind Final Map](/assets/portugal_offshore_wind_gis.png)
 
 ---
 
